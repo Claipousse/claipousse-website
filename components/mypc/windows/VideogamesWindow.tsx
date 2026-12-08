@@ -4,9 +4,8 @@ import { useT } from "@/utils/traductions";
 import Carousel from "./Carousel";
 import styles from "./css/VideogamesWindow.module.css";
 
-// description depend of the language used unlike titles of games, only those 2 have it because didn't have inspiration for the others
+// description depend of the language used unlike titles of games, only lol has it because didn't have inspiration for the others
 const DESCRIPTION_OVERRIDE = (t: ReturnType<typeof useT>): Record<string, string> => ({
-  "Persona 4 Golden": t.videogames.descriptionP4G,
   "League of Legends": t.videogames.descriptionLol
 });
 

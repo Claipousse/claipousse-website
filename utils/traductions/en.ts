@@ -60,7 +60,7 @@ export const en = {
     hobby2: "gardening",
     hobby3: "cooking",
     hobby4: "drawing stupid things",
-    hobby5: "handcrafting",
+    hobby5: "3d printing",
     hobby6: "building PCs for friends",
     languagesTitle: "LANGUAGES",
     languagesText:
@@ -70,7 +70,6 @@ export const en = {
     favorites: "my favorites games",
     currentlyPlaying: "games i currently play",
     other: "other games i like",
-    descriptionP4G: "(i'm trying to finish it before revival)",
     descriptionLol:
       "(feel like a fent addict who keeps playing it even if i know it's awful for my mental sanity)",
   },

@@ -62,7 +62,7 @@ export const fr: Dict = {
     hobby2: "jardinage",
     hobby3: "cuisiner",
     hobby4: "dessiner des trucs débiles",
-    hobby5: "artisanat et DIY",
+    hobby5: "l'impression 3d",
     hobby6: "construire des PC pour mes potes",
     languagesTitle: "LANGUES",
     languagesText:
@@ -72,7 +72,6 @@ export const fr: Dict = {
     favorites: "mes jeux préférés",
     currentlyPlaying: "jeux auxquels je joue actuellement",
     other: "autres jeux que j'aime",
-    descriptionP4G: "j'essaye de le finir avant revival",
     descriptionLol: "jme sens comme un addict au fentanyl qui continue d'y jouer en sachant que ça détruit ma santé mentale",
   },
   music: {
