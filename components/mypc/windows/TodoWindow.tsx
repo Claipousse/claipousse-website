@@ -9,11 +9,6 @@ export default function TodoWindow() {
     t.todo.item3,
     t.todo.item4,
     t.todo.item5,
-    t.todo.item6,
-    t.todo.item7,
-    t.todo.item8,
-    t.todo.item9,
-    t.todo.item10,
   ];
   return (
     <div className={styles.root}>

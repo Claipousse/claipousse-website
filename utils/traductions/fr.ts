@@ -98,16 +98,10 @@ export const fr: Dict = {
   todo: {
     title: "CE SUR QUOI JE TRAVAILLE / PRÉVOIS DE FAIRE :",
     item1: "finir la partie my room.",
-    item2: "chercher un nouveau fond à mettre sur le menu principal",
-    item3: "ajouter des fonction plein écran et minimiser (=fermer) aux fenetres de mon pc",
-    item4: "ajouter un espace pour partager des messages ou dessins entre les visiteurs du site",
-    item5: "ajouter un espace pour partager mes dessins (ou je ferais un pixiv mdr)",
-    item6:
-      "apprendre les bases de l'animation pour faire mes propres icones animées (ex: bouton de musique on/off dans le menu principal)",
-    item7: "ajouter des nouvelles photos dans la gallerie",
-    item8: "créer une icone sur Mon PC pour partager le contenu de mon compte Tiktok",
-    item9: "fixer les bugs que les gens me partagent",
-    item10: "ajouter une fonction pour sauvegarder un dessin dans la page dessin",
+    item2: "ajouter des fonction plein écran et minimiser (=fermer) aux fenetres de mon pc",
+    item3: "ajouter des nouvelles photos dans la gallerie",
+    item4: "fixer les bugs que les gens me partagent",
+    item5: "ajouter une fonction pour sauvegarder un dessin dans la page dessin",
     footer:
       "si vous voulez me faire un retour d'un bug ou d'une fonctionnalité que vous aimerez voir hésitez pas à me contacter via le mail de la page \"contact\"",
   },

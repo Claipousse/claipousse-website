@@ -97,16 +97,10 @@ export const en = {
   todo: {
     title: "WHAT I AM WORKING ON / PLANNING TO DO :",
     item1: "finishing the my room section.",
-    item2: "searching a new background for the main menu",
-    item3: "adding fullscreen & minimize (=close) function to the windows on my pc",
-    item4: "adding a space for sharing messages or drawings between visitors",
-    item5: "adding a space to share my drawings (or i'll do a pixiv lol)",
-    item6:
-      "learn the basics of animation to make my own animated icons (ex: music on/off button in the main menu)",
-    item7: "adding new photos on gallery",
-    item8: "create an icon in My PC for sharing content from my TikTok account",
-    item9: "fixing bugs that people report to me",
-    item10: "adding an export function to the draw page",
+    item2: "adding fullscreen & minimize (=close) function to the windows on my pc",
+    item3: "adding new photos on gallery",
+    item4: "fixing bugs that people report to me",
+    item5: "adding an export function to the draw page",
     footer:
       "if you'd like to give me feedback or suggest ideas, feel free to contact me via the email on the \"contact\" page",
   },
