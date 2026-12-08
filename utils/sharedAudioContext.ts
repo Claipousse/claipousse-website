@@ -6,6 +6,22 @@
 let ctx: AudioContext | null = null;
 
 export function getSharedAudioContext(): AudioContext {
-  if (!ctx) ctx = new AudioContext();
+  if (!ctx) {
+    ctx = new AudioContext();
+    pauseWhenHidden(ctx);
+  }
   return ctx;
+}
+
+//on mobile the music kept playing with the browser or insta in background, so we pause it when the page is hidden and resume it when we come back, only if it was playing before
+function pauseWhenHidden(context: AudioContext) {
+  let wasRunning = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      wasRunning = context.state === "running";
+      void context.suspend();
+    } else if (wasRunning) {
+      void context.resume();
+    }
+  });
 }
