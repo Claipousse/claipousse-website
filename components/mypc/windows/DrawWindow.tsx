@@ -226,13 +226,13 @@ export default function DrawWindow() {
 
         <div className={styles.tools}>
           <button type="button" className={`${styles.toolButton} ${erasing ? styles.toolButtonActive : ""}`} onClick={() => setErasing((v) => !v)} aria-label="eraser">
-            <img src="/mypc/draw/eraser.gif" alt="" className={`${styles.toolIcon} ${styles.toolIconEraser}`} draggable={false} />
+            <img src="/mypc/draw/eraser.gif" alt="" className={styles.toolIcon} draggable={false} />
           </button>
           <button type="button" className={styles.toolButton} onClick={handleUndo} aria-label="undo">
-            <img src="/mypc/draw/undo.gif" alt="" className={`${styles.toolIcon} ${styles.toolIconUndo}`} draggable={false} />
+            <img src="/mypc/draw/undo.gif" alt="" className={styles.toolIcon} draggable={false} />
           </button>
           <button type="button" className={styles.toolButton} onClick={handleClear} aria-label="clear">
-            <img src="/mypc/draw/destroy.gif" alt="" className={`${styles.toolIcon} ${styles.toolIconClear}`} draggable={false} />
+            <img src="/mypc/draw/destroy.gif" alt="" className={styles.toolIcon} draggable={false} />
           </button>
         </div>
 

@@ -123,23 +123,12 @@
   padding: 0px;
 }
 
+/* the gifs are cropped to the drawing so same size for the 3, just a lil margin around */
 .toolIcon {
-  width: 100%;
-  height: 100%;
+  width: 78%;
+  height: 78%;
   object-fit: contain;
   image-rendering: pixelated;
-}
-
-.toolIconUndo {
-  transform: translate(-2%, 7%) scale(0.85);
-}
-
-.toolIconEraser {
-  transform: scale(1.8);
-}
-
-.toolIconClear {
-  transform: scale(1.45);
 }
 
 /* text and icon follow the icon size so the fr text still fits when the sidebar is narrow */
