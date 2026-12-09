@@ -6,6 +6,7 @@ const SETTINGS_ICON_URLS = [
   "/icons/sound_off.webp",
   "/icons/fr.webp",
   "/icons/en.webp",
+  "/icons/close.webp",
 ];
 
 let assetsPreloaded = false;

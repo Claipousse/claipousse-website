@@ -1,0 +1,54 @@
+.button {
+  --width: clamp(58px, 6.5vw, 112px); /* same size as the settings gear */
+  position: fixed;
+  top: clamp(2px, 0.5vw, 10px);
+  left: clamp(4px, 0.8vw, 16px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--width) * 0.06);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: none;
+  transform-origin: left center;
+  transition: transform 0.18s ease;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: scale(1.12);
+  }
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: var(--width);
+  height: var(--width);
+  background-image: url("/icons/back.webp");
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  background-position: 0% 0;
+  animation: boil 0.3s steps(3) infinite;
+}
+
+.label {
+  font-family: 'Grape Soda', monospace;
+  font-size: calc(var(--width) * 0.55);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  --text-wobble-before: drop-shadow(2px 0 0 #8975ff) drop-shadow(-2px 0 0 #8975ff) drop-shadow(0 2px 0 #8975ff) drop-shadow(0 -2px 0 #8975ff); /* outline, kept under the wobble */
+  filter: var(--text-wobble-before);
+}
+
+@keyframes boil {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: 150%;
+  }
+}

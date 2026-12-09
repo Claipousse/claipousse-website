@@ -9,7 +9,6 @@ import Camera from "./Camera";
 import MainMenu from "../menu/MainMenu";
 import Hub from "../gallery/Hub";
 import ScreenModel from "../mypc/ScreenModel";
-import Page from "../myroom/Page";
 import { MENU_CAMERA_Z, MENU_FOV } from "../menu/layout";
 
 const canvasEvents = (store: RootStore) => ({
@@ -39,7 +38,6 @@ function SceneContent() {
         <MainMenu mypcCapturedQuaternion={mypcCapturedQuaternion} />
         <ScreenModel capturedQuaternionRef={mypcCapturedQuaternion} />
         <Hub />
-        <Page />
       </Suspense>
     </>
   );

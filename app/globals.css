@@ -45,3 +45,26 @@ body {
   cursor: none;
 }
 
+/* text edges wobble like the hand drawn icons, same pace as their sprites, filters live in TextWobble.tsx
+   set --text-wobble-before to keep other filters, like an outline */
+.text-wobble {
+  animation: text-wobble 0.3s steps(1, end) infinite;
+}
+
+@keyframes text-wobble {
+  0% {
+    filter: var(--text-wobble-before,) url(#text-wobble-1);
+  }
+  33.33% {
+    filter: var(--text-wobble-before,) url(#text-wobble-2);
+  }
+  66.66% {
+    filter: var(--text-wobble-before,) url(#text-wobble-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-wobble {
+    animation: none;
+  }
+}

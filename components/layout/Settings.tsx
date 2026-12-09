@@ -53,9 +53,7 @@ export default function Settings() {
         >
           <div className={styles.panel} onClick={(e) => e.stopPropagation()}>
             <button type="button" className={styles.closeBtn} onClick={handleClose} aria-label="close">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-              </svg>
+              <span className={`${styles.icon} ${styles.close}`} aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -68,21 +66,21 @@ export default function Settings() {
                 <span className={`${styles.icon} ${styles.toggle} ${styles.musicOn}`} data-active={playing} />
                 <span className={`${styles.icon} ${styles.toggle} ${styles.musicOff}`} data-active={!playing} />
               </span>
-              <span className={styles.label}>{t.settings.music}</span>
+              <span className={`${styles.label} text-wobble`}>{t.settings.music}</span>
             </button>
             <button type="button" className={styles.row} onClick={toggleSfx} aria-pressed={sfxOn}>
               <span className={`${styles.iconWrap} ${styles.sound}`}>
                 <span className={`${styles.icon} ${styles.toggle} ${styles.soundOn}`} data-active={sfxOn} />
                 <span className={`${styles.icon} ${styles.toggle} ${styles.soundOff}`} data-active={!sfxOn} />
               </span>
-              <span className={styles.label}>{t.settings.sfx}</span>
+              <span className={`${styles.label} text-wobble`}>{t.settings.sfx}</span>
             </button>
             <button type="button" className={styles.row} onClick={() => setLocale(locale === "fr" ? "en" : "fr")}>
               <span className={`${styles.iconWrap} ${styles.flag}`}>
                 <span className={`${styles.icon} ${styles.toggle} ${styles.langFr}`} data-active={locale === "fr"} />
                 <span className={`${styles.icon} ${styles.toggle} ${styles.langEn}`} data-active={locale === "en"} />
               </span>
-              <span className={styles.label}>{t.settings.language}</span>
+              <span className={`${styles.label} text-wobble`}>{t.settings.language}</span>
             </button>
           </div>
         </div>

@@ -104,14 +104,6 @@ export function measureWobblyWidth(text: string, fontSize: number): number {
   const gap = GAP * scale;
   return text.split("").reduce((w, char) => w + advance(char, scale) + gap, -gap);
 }
-//calculate how much the text curves at the end is to prevent the letters from overlapping and to provide a margin
-export function measureWobblyRise(text: string, fontSize: number, curvature: number): number {
-  if (curvature === 0) return 0;
-  const angle = (ARC_ANGLE * curvature) / 2;
-  const radius = measureWobblyWidth(text, fontSize) / (ARC_ANGLE * curvature);
-  return radius * (1 - Math.cos(angle));
-}
-
 interface PlacedLetter {char: string;x: number;y: number;rotZ: number;phase: number;wavePhase: number;}
 
 function placeLetters(text: string, fontSize: number, curvature: number, tilt: number, phase: number): PlacedLetter[] {

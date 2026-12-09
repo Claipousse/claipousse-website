@@ -14,12 +14,15 @@ import Boot from "@/components/mypc/Boot";
 import Desktop from "@/components/mypc/Desktop";
 import PreloadTrigger from "@/components/mypc/PreloadTrigger";
 import MyRoomPreloadTrigger from "@/components/myroom/PreloadTrigger";
+import Back from "@/components/myroom/Back";
 import Cursor from "./Cursor";
 import Settings from "./Settings";
+import TextWobble from "./TextWobble";
 import WarningMobile from "./WarningMobile";
 import BackgroundVideo from "./BackgroundVideo";
 
 const Scene = dynamic(() => import("@/components/scene/Scene"), { ssr: false });
+const Room = dynamic(() => import("@/components/myroom/Room"), { ssr: false });
 
 export default function HomeClient({ initialLocale }: { initialLocale: Locale }) {
   return (
@@ -28,10 +31,13 @@ export default function HomeClient({ initialLocale }: { initialLocale: Locale })
         <NavigationProvider>
           <BackgroundMusicProvider>
             <main className="w-screen h-dvh">
+              <TextWobble />
               <BackgroundVideo />
               <Cursor />
               <Settings />
               <Scene />
+              <Room />
+              <Back />
               <Detail />
               <GalleryPreload />
               <PreloadTrigger />
