@@ -59,6 +59,7 @@ const WINDOW_CONTENT_URLS: string[] = [
   "/mypc/draw/eraser.gif",
   "/mypc/draw/undo.gif",
   "/mypc/draw/destroy.gif",
+  "/mypc/draw/download.gif",
   "/mypc/meowl/meowl.webp",
   "/mypc/meowl/meowl.mp3",
   ...videogamesData.top_games.map((g) => `/mypc/videogames/top_games/${g.filename}`),

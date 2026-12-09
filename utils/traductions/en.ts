@@ -104,6 +104,9 @@ export const en = {
     footer:
       "if you'd like to give me feedback or suggest ideas, feel free to contact me via the email on the \"contact\" page",
   },
+  draw: {
+    download: "Download !",
+  },
   help: {
     title: "HOW IT WORKS ?",
     text1:

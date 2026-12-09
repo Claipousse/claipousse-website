@@ -105,6 +105,9 @@ export const fr: Dict = {
     footer:
       "si vous voulez me faire un retour d'un bug ou d'une fonctionnalité que vous aimerez voir hésitez pas à me contacter via le mail de la page \"contact\"",
   },
+  draw: {
+    download: "Télécharger !",
+  },
   help: {
     title: "COMMENT ÇA MARCHE ?",
     text1:

@@ -142,6 +142,42 @@
   transform: scale(1.45);
 }
 
+/* text and icon follow the icon size so the fr text still fits when the sidebar is narrow */
+.downloadButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 6px;
+  font-family: 'Grape Soda', monospace;
+  font-size: min(calc(var(--icon-size) * 0.135), 22px);
+  color: #12141a;
+  white-space: nowrap;
+  background: #e2e2e2;
+  border: 2px solid #12141a;
+  cursor: var(--mypc-cursor-pointer, pointer);
+  transition: background 0.15s ease;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.downloadButton:hover:not(:disabled) {
+  background: #d5d5d5;
+}
+
+.downloadButton:disabled {
+  opacity: 0.35;
+  cursor: var(--mypc-cursor-default, default);
+}
+
+.downloadIcon {
+  flex: 0 0 auto;
+  width: min(calc(var(--icon-size) * 0.24), 34px);
+  height: min(calc(var(--icon-size) * 0.24), 34px);
+  image-rendering: pixelated;
+}
+
 @media (max-width: 767px) {
   .root {
     flex-direction: column;
@@ -169,5 +205,15 @@
   .toolButton {
     aspect-ratio: auto;
     height: 54px;
+  }
+
+  .downloadButton {
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .downloadIcon {
+    width: 34px;
+    height: 34px;
   }
 }

@@ -1,10 +1,12 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useT } from "@/utils/traductions";
 import styles from "./css/DrawWindow.module.css";
 
 const CANVAS_RES = 96; //canva true res
 const PREVIEW_RES = 18; //preview of brush at right
 const MAX_HISTORY = 20; //maximum of actions stored by the back
+const EXPORT_SCALE = 8; //downloaded png is 96px x8 = 768px, still pixelated but not tiny
 
 const COLORS = [
   "#12141a",
@@ -64,6 +66,7 @@ function stampPixelLine(ctx: CanvasRenderingContext2D, from: Point, to: Point, r
 
 //all the draw windows behaviour and whats at the right (color, size, rubber, undo, clear, ...)
 export default function DrawWindow() {
+  const t = useT();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -74,6 +77,7 @@ export default function DrawWindow() {
   const [color, setColor] = useState(COLORS[0]);
   const [sizeIndex, setSizeIndex] = useState(DEFAULT_SIZE_INDEX);
   const [erasing, setErasing] = useState(false);
+  const [isEmpty, setIsEmpty] = useState(true);
 
   // the rubber simply draw white cause the background is by default white, it doesnt erase whatever
   useEffect(() => {
@@ -107,6 +111,23 @@ export default function DrawWindow() {
     historyRef.current.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
     if (historyRef.current.length > MAX_HISTORY) historyRef.current.shift();
   }, []);
+
+  //download button is disabled while the canva is all white, nothing drawn or everything erased
+  const checkEmpty = useCallback(() => {
+    const canvas = canvasRef.current;
+    const ctx = ctxRef.current;
+    if (!canvas || !ctx) return;
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    //not exactly 255 because some browsers like brave add a tiny noise to the pixels we read, lightest color of the palette is 242 so 250 is safe
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250) {
+        setIsEmpty(false);
+        return;
+      }
+    }
+    setIsEmpty(true);
+  }, []);
+
   const getPoint = (e: React.PointerEvent<HTMLCanvasElement>): Point => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
@@ -126,6 +147,8 @@ export default function DrawWindow() {
     const point = getPoint(e);
     lastPointRef.current = point;
     stampPixelCircle(ctx, point.x, point.y, RADII[sizeIndex], strokeColor);
+    //first pixel drawn = download available right away, no need to wait the end of the stroke
+    if (!erasing) setIsEmpty(false);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -139,6 +162,7 @@ export default function DrawWindow() {
   };
 
   const stopDrawing = () => {
+    if (drawingRef.current) checkEmpty();
     drawingRef.current = false;
     lastPointRef.current = null;
   };
@@ -147,6 +171,7 @@ export default function DrawWindow() {
     const ctx = ctxRef.current;
     const prev = historyRef.current.pop();
     if (ctx && prev) ctx.putImageData(prev, 0, 0);
+    checkEmpty();
   };
 
   const handleClear = () => {
@@ -156,6 +181,24 @@ export default function DrawWindow() {
     pushHistory();
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    setIsEmpty(true);
+  };
+
+  //copy the canva on a bigger one without smoothing so the pixels stay sharp, then download it as png
+  const handleDownload = () => {
+    const canvas = canvasRef.current;
+    if (!canvas || isEmpty) return;
+    const big = document.createElement("canvas");
+    big.width = canvas.width * EXPORT_SCALE;
+    big.height = canvas.height * EXPORT_SCALE;
+    const bigCtx = big.getContext("2d");
+    if (!bigCtx) return;
+    bigCtx.imageSmoothingEnabled = false;
+    bigCtx.drawImage(canvas, 0, 0, big.width, big.height);
+    const link = document.createElement("a");
+    link.href = big.toDataURL("image/png");
+    link.download = "claipousse-drawing.png";
+    link.click();
   };
 
   const changeSize = (delta: number) => {
@@ -192,6 +235,11 @@ export default function DrawWindow() {
             <img src="/mypc/draw/destroy.gif" alt="" className={`${styles.toolIcon} ${styles.toolIconClear}`} draggable={false} />
           </button>
         </div>
+
+        <button type="button" className={styles.downloadButton} onClick={handleDownload} disabled={isEmpty}>
+          <img src="/mypc/draw/download.gif" alt="" className={styles.downloadIcon} draggable={false} />
+          {t.draw.download}
+        </button>
       </div>
     </div>
   );
