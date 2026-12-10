@@ -40,6 +40,12 @@
   color: #c0392b;
 }
 
+/* finished ones, crossed with a thick line so it looks pixel like the rest */
+.done {
+  text-decoration: line-through;
+  text-decoration-thickness: calc(var(--cu) * 0.2);
+}
+
 .list li::before {
   content: "";
   position: absolute;
