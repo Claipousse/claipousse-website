@@ -127,7 +127,7 @@
   width: min(92vw, 520px);
   padding: clamp(36px, 6vw, 64px) clamp(32px, 5.5vw, 56px);
   isolation: isolate;
-  animation: popIn 0.2s cubic-bezier(0.2, 0.9, 0.25, 1);
+  animation: popIn 0.32s;
 }
 
 /* pixel frame drawn behind the content, 1 pixel is the old border width, rounded so it stays sharp
@@ -144,26 +144,44 @@
 }
 
 .closing .panel {
-  animation: popOut 0.18s ease forwards;
+  animation: popOut 0.18s forwards;
 }
 
+/* lil bounce, goes a bit too big fast then settles slowly so the end isnt too sharp */
 @keyframes popIn {
-  from {
+  0% {
     transform: scale(0.85);
     opacity: 0;
+    animation-timing-function: ease-out;
   }
-  to {
+  35% {
+    transform: scale(1.07);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  65% {
+    transform: scale(0.985);
+    animation-timing-function: ease-out;
+  }
+  100% {
     transform: scale(1);
     opacity: 1;
   }
 }
 
+/* grows a bit first then shrinks away */
 @keyframes popOut {
-  from {
+  0% {
     transform: scale(1);
     opacity: 1;
+    animation-timing-function: ease-in-out;
   }
-  to {
+  35% {
+    transform: scale(1.05);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
     transform: scale(0.85);
     opacity: 0;
   }
