@@ -2,7 +2,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { useNavigation, CameraTarget } from "@/utils/navigation";
-import { SLIDE_DURATION } from "@/utils/transitionTiming";
+import { SLIDE_DURATION, MYROOM_CLOSE_DELAY } from "@/utils/transitionTiming";
 
 //slightly zoomed in order to not be outside the image when moving the mouse because of the parallax
 const VIDEO_SCALE = 1.06;
@@ -38,6 +38,7 @@ export default function BackgroundVideo() {
 
   useEffect(() => {
     if (videoRef.current) {
+      videoRef.current.style.transitionDelay = cameraTarget === "myroom-closing" ? `${MYROOM_CLOSE_DELAY}s` : "0s"; //waits the room scan to shrink like the camera
       videoRef.current.style.transform = backdropTransform(cameraTarget);
     }
   }, [cameraTarget]);

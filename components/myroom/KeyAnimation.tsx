@@ -8,7 +8,7 @@ import Model3D from "../three/3DModel";
 import { useNavigation } from "@/utils/navigation";
 import { useIntro } from "@/utils/intro";
 import { easeInOut } from "@/utils/animation";
-import { MYROOM_SPIN_DELAY, MYROOM_SPIN_DURATION, MYROOM_CLOSE_DURATION } from "@/utils/transitionTiming";
+import { MYROOM_SPIN_DELAY, MYROOM_SPIN_DURATION, MYROOM_CLOSE_DURATION, MYROOM_CLOSE_DELAY } from "@/utils/transitionTiming";
 import { isSfxOn } from "@/utils/sfx";
 
 const SFX_SRC = "/sound/myroom/spin.mp3";
@@ -45,7 +45,7 @@ export default function KeyAnimation({ path, rotation, scaleMult, phaseOffset, h
   const open = cameraTarget === "myroom";
   const busy = open || cameraTarget === "myroom-closing";
   const groupRef = useRef<THREE.Group>(null);
-  const changedAt = useRef(-MYROOM_CLOSE_DURATION);
+  const changedAt = useRef(-MYROOM_CLOSE_DELAY - MYROOM_CLOSE_DURATION);
   const wasOpen = useRef(false);
 
   useEffect(() => {
@@ -83,7 +83,7 @@ export default function KeyAnimation({ path, rotation, scaleMult, phaseOffset, h
       }
     } else {
       group.rotation.z = 0;
-      group.scale.setScalar(easeInOut(Math.min((now - changedAt.current) / MYROOM_CLOSE_DURATION, 1)));
+      group.scale.setScalar(easeInOut(Math.min(Math.max(0, now - changedAt.current - MYROOM_CLOSE_DELAY) / MYROOM_CLOSE_DURATION, 1))); //comes back once the room is gone
     }
   });
 

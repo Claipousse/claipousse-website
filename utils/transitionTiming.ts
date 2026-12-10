@@ -11,5 +11,6 @@ export const MYROOM_SPIN_DURATION = 1.5; //key spinning
 export const GALLERY_CLOSE_DURATION = 0.7; //closing gallery
 export const LINKS_CLOSE_DURATION = 0.85; //closing links
 export const MYROOM_CLOSE_DURATION = LINKS_CLOSE_DURATION; //closing my room
+export const MYROOM_CLOSE_DELAY = 0.1; //camera key and background wait for the room scan to shrink away before going back
 
 //tungtungtung sacode

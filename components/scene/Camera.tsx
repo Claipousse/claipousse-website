@@ -6,7 +6,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useNavigation, CameraTarget } from "@/utils/navigation";
 import { useIntro } from "@/utils/intro";
-import { SLIDE_DURATION, ZOOM_DURATION, CLOSE_FADE_DURATION, GALLERY_CLOSE_DURATION, LINKS_CLOSE_DURATION, MYROOM_CLOSE_DURATION, MYROOM_SPIN_DELAY, MYROOM_SPIN_DURATION } from "@/utils/transitionTiming";
+import { SLIDE_DURATION, ZOOM_DURATION, CLOSE_FADE_DURATION, GALLERY_CLOSE_DURATION, LINKS_CLOSE_DURATION, MYROOM_CLOSE_DURATION, MYROOM_CLOSE_DELAY, MYROOM_SPIN_DELAY, MYROOM_SPIN_DURATION } from "@/utils/transitionTiming";
 import { isCoarsePointer } from "@/utils/deviceCapabilities";
 import { easeInOut } from "@/utils/animation";
 import { useMenuLayout, MENU_CAMERA_Z, MENU_CAMERA_Y } from "../menu/layout";
@@ -26,6 +26,10 @@ const CLOSE_DURATIONS: Partial<Record<CameraTarget, number>> = { //based on navi
   "gallery-closing": GALLERY_CLOSE_DURATION,
   "links-closing": LINKS_CLOSE_DURATION,
   "myroom-closing": MYROOM_CLOSE_DURATION,
+};
+
+const CLOSE_DELAYS: Partial<Record<CameraTarget, number>> = { //time we stay still before going back, my room waits its 3d scan to shrink
+  "myroom-closing": MYROOM_CLOSE_DELAY,
 };
 
 const isClosing = (t: CameraTarget) => t === "mypc-closing" || t in CLOSE_DURATIONS;
@@ -142,7 +146,8 @@ export default function Camera() {
     } else if (CLOSE_DURATIONS[cameraTarget]) {
       //same back animations for the 3 hubs
       closeT.current += delta;
-      const p = easeInOut(Math.min(closeT.current / CLOSE_DURATIONS[cameraTarget]!, 1));
+      const wait = CLOSE_DELAYS[cameraTarget] ?? 0;
+      const p = easeInOut(Math.min(Math.max(0, closeT.current - wait) / CLOSE_DURATIONS[cameraTarget]!, 1));
       camera.position.set(
         THREE.MathUtils.lerp(baseX.current, 0, p),
         THREE.MathUtils.lerp(baseY.current, MENU_CAMERA_Y, p),

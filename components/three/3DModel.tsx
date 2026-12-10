@@ -10,8 +10,11 @@ import * as THREE from "three";
 import {
   createHoverBounce,
   integrateHoverBounce,
+  integrateSpring,
   HOVER_REST,
   HOVER_PLATEAU,
+  BOUNCE_STIFFNESS,
+  BOUNCE_DAMPING,
 } from "@/utils/animation";
 
 export const TARGET_SIZE = 0.85; //every model is normalized to a cube of this size before scaleMult, so icons stay consistent no matter the .glb's original scale
@@ -34,7 +37,7 @@ interface Props {
   onClick?: () => void;
   spinning?: boolean; //true: fast rotation, no floating (gallery transition)
   noHoverEffect?: boolean; //true: no zoom on hover, no cursor-enter/leave events
-  holdHover?: boolean; //locks the hover bounce at its current size — a clicked icon flying off keeps its zoom instead of shrinking once no longer hoverable
+  holdHover?: boolean; //springs to the full hover size and stays there, a clicked icon flying off keeps its zoom instead of shrinking or freezing mid bounce
   bounceHover?: boolean; //true: overshoot/undershoot spring on hover instead of a plain lerp
   bounceStrength?: number; //scales bounceHover's amplitude without touching timing — 1 = main menu icons, less = softer (gallery hub)
   frozen?: boolean; //locks the idle float, unless wobbleBlend below says otherwise
@@ -270,9 +273,11 @@ const Model3D = forwardRef<Model3DHandle, Props>(function Model3D({
       }
     }
 
-    const isHovered = !noHoverEffect && hovered; //holdHover = we stop touching scale it stays wherever the pointer last left it
+    const isHovered = !noHoverEffect && hovered;
     if (holdHover) {
-      // nothing to do three keeps the last scale
+      //goes to the end of the hover zoom whatever moment it was clicked, so the key always spins at the same size
+      integrateSpring(bounceState.current, HOVER_REST + (HOVER_PLATEAU - HOVER_REST) * bounceStrength, BOUNCE_STIFFNESS, BOUNCE_DAMPING, delta);
+      idleGroupRef.current.scale.setScalar(bounceState.current.value);
     } else if (bounceHover) {
       idleGroupRef.current.scale.setScalar(
         integrateHoverBounce(bounceState.current, isHovered, bounceStrength, t, delta)

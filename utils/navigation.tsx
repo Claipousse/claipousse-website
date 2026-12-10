@@ -2,7 +2,7 @@
 
 "use client";
 import { createContext, useContext, useState, useCallback, useMemo, ReactNode } from "react";
-import { SLIDE_DURATION, ZOOM_DURATION, CLOSE_FADE_DURATION, GALLERY_CLOSE_DURATION, LINKS_CLOSE_DURATION, MYROOM_CLOSE_DURATION } from "./transitionTiming";
+import { SLIDE_DURATION, ZOOM_DURATION, CLOSE_FADE_DURATION, GALLERY_CLOSE_DURATION, LINKS_CLOSE_DURATION, MYROOM_CLOSE_DURATION, MYROOM_CLOSE_DELAY } from "./transitionTiming";
 
 export type View = "menu" | "gallery" | "links" | "mypc" | "myroom"; //5 possibles locations
 export type CameraTarget = View | "mypc-closing" | "gallery-closing" | "links-closing" | "myroom-closing"; //closing animation are also a location
@@ -88,7 +88,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     [closeHub],
   );
   const closeMyRoom = useCallback(
-    () => closeHub("myroom", "myroom-closing", MYROOM_CLOSE_DURATION),
+    () => closeHub("myroom", "myroom-closing", MYROOM_CLOSE_DELAY + MYROOM_CLOSE_DURATION), //waits the room to shrink first
     [closeHub],
   );
 

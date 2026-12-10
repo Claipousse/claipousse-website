@@ -1,4 +1,4 @@
-//tells when myroom shows up, right after the key spin, shared by the back icone in the main scene and the room canvas
+//tells when myroom shows up, right after the key spin, shared by the back button and the room canvas
 
 "use client";
 import { useEffect, useState } from "react";
