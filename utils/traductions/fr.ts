@@ -108,6 +108,12 @@ export const fr: Dict = {
   draw: {
     download: "Télécharger !",
   },
+  myroom: {
+    info: "info",
+    infoText1: "j'ai utilisé polycam sur mon téléphone pour scanner ma chambre en 3d",
+    infoText2:
+      "le rendu est un peu pourri à certains endroits mais malheureusement j'ai pas de lidar sur mon téléphone donc je peux pas vraiment faire mieux",
+  },
   help: {
     title: "COMMENT ÇA MARCHE ?",
     text1:

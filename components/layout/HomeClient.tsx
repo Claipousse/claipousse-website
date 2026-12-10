@@ -15,6 +15,7 @@ import Desktop from "@/components/mypc/Desktop";
 import PreloadTrigger from "@/components/mypc/PreloadTrigger";
 import MyRoomPreloadTrigger from "@/components/myroom/PreloadTrigger";
 import Back from "@/components/myroom/Back";
+import Info from "@/components/myroom/Info";
 import Cursor from "./Cursor";
 import Settings from "./Settings";
 import TextWobble from "./TextWobble";
@@ -38,6 +39,7 @@ export default function HomeClient({ initialLocale }: { initialLocale: Locale })
               <Scene />
               <Room />
               <Back />
+              <Info />
               <Detail />
               <GalleryPreload />
               <PreloadTrigger />

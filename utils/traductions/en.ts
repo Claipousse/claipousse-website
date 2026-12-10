@@ -107,6 +107,12 @@ export const en = {
   draw: {
     download: "Download !",
   },
+  myroom: {
+    info: "info",
+    infoText1: "i used polycam on my phone to scan my room in 3d",
+    infoText2:
+      "the rendering is a little wonky in some places, but unfortunately i don't have lidar on my phone so i can't really do any better",
+  },
   help: {
     title: "HOW IT WORKS ?",
     text1:

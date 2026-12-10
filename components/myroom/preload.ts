@@ -5,6 +5,7 @@ export const ROOM_MODEL_URL = "/3d/myroom/room.glb";
 const MYROOM_URLS = [
   "/sound/myroom/spin.mp3",
   "/icons/back.webp",
+  "/icons/info.webp",
 ];
 
 let assetsPreloaded = false;
